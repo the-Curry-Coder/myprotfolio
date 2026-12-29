@@ -11,6 +11,7 @@ Visitors operate small simulations of the systems I've built: take Redis down an
 - `index.html`: all the text, readable without JavaScript
 - `styles.css`: colours, type and layout
 - `app.js`: the system map, project tabs and demos
+- `Ujjwal-Kumar-Singh-Resume.pdf`: the resume behind the download buttons; replace it under the same name to update
 - `ujjwal.webp`: portrait with the background removed
 
 No build step and no JavaScript libraries. Fonts (Archivo, Martian Mono) come from Google Fonts.
