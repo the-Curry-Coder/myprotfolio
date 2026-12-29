@@ -3,1127 +3,391 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ujjwal Kumar Singh — the_curry_coder | Java Backend Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ujjwal Kumar Singh, Java Backend Developer | the_curry_coder</title>
   <meta name="description"
-    content="Ujjwal Kumar Singh (the_curry_coder) — Java Backend Developer building scalable Spring Boot systems with MySQL, Redis and Kafka.">
-  <meta name="theme-color" content="#fdf8f0">
+    content="Ujjwal Kumar Singh is a Java backend developer in Noida. Operate small simulations of the Spring Boot, Redis and PostgreSQL systems he has built.">
+  <meta name="theme-color" content="#f2a93b">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ujjwal Kumar Singh — the_curry_coder 🍛">
+  <meta property="og:title" content="Ujjwal Kumar Singh, Java Backend Developer">
   <meta property="og:description"
-    content="Java Backend Developer with 2+ years building systems that survive concurrency — Spring Boot, MySQL 8, Redis, Kafka. From 3000-query migrations to flash-sale engines.">
+    content="Send a message, take Redis down, and watch nothing get lost. An interactive portfolio of Spring Boot systems.">
   <meta property="og:url" content="https://the-curry-coder.github.io/myprotfolio/">
   <meta property="og:image" content="https://the-curry-coder.github.io/myprotfolio/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%2310231f%22/><path d=%22M7 10h8v12h10%22 fill=%22none%22 stroke=%22%23f2a93b%22 stroke-width=%223%22/><circle cx=%227%22 cy=%2210%22 r=%223.5%22 fill=%22%23f2a93b%22/><circle cx=%2225%22 cy=%2222%22 r=%223.5%22 fill=%22%237fd6a8%22/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Martian+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #fdf8f0;
-      --card: #ffffff;
-      --ink: #2b1d12;
-      --muted: #6f5b47;
-      --curry: #d97b29;
-      --curry-deep: #b45309;
-      --chili: #c2402a;
-      --leaf: #4a7c47;
-      --line: #ecdfcc;
-      --shadow: 0 2px 12px rgba(120, 80, 30, 0.08);
-      --shadow-lift: 0 10px 30px rgba(120, 80, 30, 0.14);
-      --serif: 'Fraunces', Georgia, serif;
-      --sans: 'Inter', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', monospace;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.7;
-      font-size: 16px;
-    }
-
-    ::selection {
-      background: var(--curry);
-      color: #fff;
-    }
-
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(253, 248, 240, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 24px;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
-
-    .logo {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--curry-deep);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--curry-deep);
-    }
-
-    @media (max-width: 640px) {
-      .nav-links {
-        gap: 14px;
-      }
-
-      .nav-links a:nth-child(n+4) {
-        display: none;
-      }
-    }
-
-    section {
-      padding: 72px 0;
-    }
-
-    /* HERO */
-    #hero {
-      padding: 96px 0 72px;
-    }
-
-    .handle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 0.85rem;
-      color: var(--curry-deep);
-      background: #faeeda;
-      border: 1px solid #f0dcbe;
-      padding: 6px 14px;
-      border-radius: 100px;
-      margin-bottom: 24px;
-    }
-
-    .handle::before {
-      content: '🍛';
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--curry);
-    }
-
-    .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: var(--muted);
-      max-width: 620px;
-      margin-bottom: 32px;
-    }
-
-    .hero-sub strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 12px 26px;
-      border-radius: 100px;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--curry);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(217, 123, 41, 0.35);
-    }
-
-    .btn-primary:hover {
-      background: var(--curry-deep);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      color: var(--ink);
-      border: 1.5px solid var(--line);
-      background: var(--card);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--curry);
-      color: var(--curry-deep);
-      transform: translateY(-2px);
-    }
-
-    .hero-facts {
-      display: flex;
-      gap: clamp(24px, 5vw, 56px);
-      flex-wrap: wrap;
-      margin-top: 56px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line);
-    }
-
-    .fact-num {
-      font-family: var(--serif);
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--curry-deep);
-      line-height: 1.2;
-    }
-
-    .fact-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* SECTION HEADERS */
-    .kicker {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--curry-deep);
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-family: var(--serif);
-      font-size: clamp(1.7rem, 4vw, 2.4rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 36px;
-    }
-
-    /* ABOUT */
-    #about {
-      background: #fbf2e4;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 48px;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .about-text strong {
-      color: var(--ink);
-    }
-
-    .about-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      align-self: start;
-    }
-
-    .about-card h3 {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      margin-bottom: 14px;
-    }
-
-    .about-card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .about-card li::before {
-      content: '·';
-      color: var(--curry);
-      font-weight: 700;
-      margin-right: 10px;
-    }
-
-    @media (max-width: 760px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* EXPERIENCE */
-    .exp-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: clamp(24px, 4vw, 36px);
-      box-shadow: var(--shadow);
-    }
-
-    .exp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .exp-role {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
-    .exp-when {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--curry-deep);
-      background: #faeeda;
-      padding: 4px 12px;
-      border-radius: 100px;
-      white-space: nowrap;
-    }
-
-    .exp-org {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .points {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .points li {
-      font-size: 0.92rem;
-      color: var(--muted);
-      padding-left: 26px;
-      position: relative;
-    }
-
-    .points li::before {
-      content: '✦';
-      position: absolute;
-      left: 0;
-      color: var(--curry);
-      font-size: 0.8rem;
-      top: 3px;
-    }
-
-    .points strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* PROJECTS */
-    .proj-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 22px;
-    }
-
-    .proj-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .proj-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lift);
-    }
-
-    .proj-emoji {
-      font-size: 1.6rem;
-      margin-bottom: 14px;
-    }
-
-    .proj-title {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .proj-badge {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--leaf);
-      margin-bottom: 12px;
-    }
-
-    .proj-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .proj-points {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .proj-points li {
-      font-size: 0.82rem;
-      color: var(--muted);
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .proj-points li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--curry);
-      font-size: 0.75rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      padding: 4px 10px;
-      background: #faeeda;
-      border-radius: 100px;
-      color: var(--curry-deep);
-    }
-
-    /* SKILLS */
-    #skills {
-      background: #fbf2e4;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-      gap: 18px;
-    }
-
-    .skill-box {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .skill-box h3 {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--curry-deep);
-      margin-bottom: 12px;
-    }
-
-    .skill-box p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* ACHIEVEMENTS */
-    .ach-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-      gap: 18px;
-    }
-
-    .ach {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .ach-emoji {
-      font-size: 1.3rem;
-    }
-
-    .ach strong {
-      display: block;
-      font-size: 0.92rem;
-      margin-bottom: 2px;
-    }
-
-    .ach span {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .ach a {
-      color: var(--curry-deep);
-    }
-
-    /* CONTACT */
-    #contact {
-      text-align: center;
-      padding: 96px 0;
-    }
-
-    #contact .hero-sub {
-      margin: 0 auto 32px;
-    }
-
-    .contact-row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 24px;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    footer span {
-      color: var(--curry-deep);
-    }
-
-    /* FADE IN */
-    .fade {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .fade.in {
-      opacity: 1;
-      transform: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fade {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      #spice-canvas,
-      .ticker-track {
-        display: none;
-      }
-    }
-
-    /* SCROLL PROGRESS */
-    #progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0;
-      background: linear-gradient(90deg, var(--curry), var(--chili));
-      z-index: 60;
-    }
-
-    /* SPICE PARTICLES */
-    #spice-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    #hero {
-      position: relative;
-      overflow: hidden;
-    }
-
-    #hero .wrap {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ROTATING WORD */
-    .rotator {
-      display: inline-block;
-      color: var(--curry);
-      font-style: italic;
-      border-bottom: 3px solid var(--chili);
-      min-width: 5ch;
-    }
-
-    .rotator.swap {
-      animation: wordSwap 0.5s ease;
-    }
-
-    @keyframes wordSwap {
-      0% {
-        opacity: 0;
-        transform: translateY(0.4em);
-      }
-
-      100% {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* HANDLE PILL — steam */
-    .handle {
-      position: relative;
-    }
-
-    .handle::after {
-      content: '~';
-      position: absolute;
-      top: -12px;
-      left: 16px;
-      color: var(--curry);
-      opacity: 0;
-      animation: steam 2.4s ease-in-out infinite;
-      font-size: 0.9rem;
-    }
-
-    @keyframes steam {
-      0% {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-
-      40% {
-        opacity: 0.7;
-      }
-
-      100% {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-    }
-
-    /* TECH TICKER */
-    .ticker {
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--card);
-      padding: 14px 0;
-    }
-
-    .ticker-track {
-      display: flex;
-      gap: 48px;
-      width: max-content;
-      animation: ticker 28s linear infinite;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .ticker:hover .ticker-track {
-      animation-play-state: paused;
-    }
-
-    .ticker-track b {
-      color: var(--curry-deep);
-      font-weight: 500;
-    }
-
-    @keyframes ticker {
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    /* TILT CARDS */
-    .proj-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .proj-card .proj-emoji {
-      transition: transform 0.3s;
-    }
-
-    .proj-card:hover .proj-emoji {
-      transform: scale(1.25) rotate(-8deg);
-    }
-
-    /* MAGNETIC BUTTONS */
-    .btn {
-      will-change: transform;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <div id="progress"></div>
-
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="logo">the_curry_coder<span>()</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <canvas id="spice-canvas"></canvas>
-    <div class="wrap">
-      <div class="handle">the_curry_coder</div>
-      <h1>Hi, I'm Ujjwal.<br>I build backends that are <span class="rotator" id="rotator">scalable</span>.</h1>
-      <p class="hero-sub">
-        Java Backend Developer with <strong>2+ years</strong> of experience shipping production systems with
-        <strong>Spring Boot, Hibernate, MySQL 8, Redis and Kafka</strong> — from legacy migrations touching
-        3000 queries to high-concurrency flash-sale engines.
-      </p>
-      <div class="cta-row">
-        <a href="#contact" class="btn btn-primary">Say hello 👋</a>
-        <a href="#projects" class="btn btn-ghost">See my work</a>
-      </div>
-      <div class="hero-facts">
-        <div>
-          <div class="fact-num"><span class="count" data-to="2">0</span>+ yrs</div>
-          <div class="fact-label">Production experience</div>
-        </div>
-        <div>
-          <div class="fact-num"><span class="count" data-to="100">0</span>+</div>
-          <div class="fact-label">REST APIs shipped</div>
-        </div>
-        <div>
-          <div class="fact-num">~<span class="count" data-to="3000">0</span></div>
-          <div class="fact-label">Queries migrated safely</div>
-        </div>
-        <div>
-          <div class="fact-num"><span class="count" data-to="300">0</span>+</div>
-          <div class="fact-label">LeetCode problems</div>
-        </div>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#top">the_curry_coder<span>()</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="social">
+        <a href="https://linkedin.com/in/ujjwal-kumar-singh-29a5a623a" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://github.com/the-Curry-Coder" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- TECH TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="tickerTrack">
-      <span>☕ <b>Java</b></span><span>🌱 <b>Spring Boot</b></span><span>🗄️ <b>MySQL 8</b></span>
-      <span>⚡ <b>Redis</b></span><span>📨 <b>Apache Kafka</b></span><span>🐳 <b>Docker</b></span>
-      <span>☁️ <b>AWS</b></span><span>🔐 <b>JWT</b></span><span>🧵 <b>Concurrency</b></span>
-      <span>🔁 <b>Idempotency</b></span><span>🛫 <b>Flyway</b></span><span>📊 <b>JMeter</b></span>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="wrap">
-      <p class="kicker">// about</p>
-      <h2 class="fade">Why "the curry coder"?</h2>
-      <div class="about-grid">
-        <div class="about-text fade">
-          <p>Good curry and good backend code have a lot in common — the right ingredients, patience under heat,
-            and no shortcuts that come back to bite you. That's how I write software.</p>
-          <p>By day I work at <strong>TrilaSoft Solutions</strong> on RedSky Mobility (CMMI Level 3), where I've
-            handled everything from a <strong>full Spring 3 → 5 and MySQL 5 → 8 migration</strong> to solely
-            rewriting a Microsoft Outlook plugin from AWS Lambda to JAX-RS.</p>
-          <p>Off hours I'm deep in <strong>distributed systems</strong> — currently building a flash-sale engine
-            designed to survive 10,000 concurrent requests without overselling a single unit.</p>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+      <div class="intro">
+        <div class="hello">
+          <h1><span>Ujjwal</span> <span>Kumar Singh</span></h1>
+          <p>Java backend developer in Noida, India. For 2+ years I've built production Spring Boot services for
+            logistics platforms: secure APIs, real-time systems and AWS deployments.</p>
+          <p class="actions">
+            <a class="btn primary" href="#projects">See the projects</a>
+            <a class="btn" href="mailto:uks24583016@gmail.com">Email me</a>
+          </p>
         </div>
-        <div class="about-card fade">
-          <h3>What I care about</h3>
+        <div class="person" id="person">
+          <svg class="lines" viewBox="0 0 460 460" aria-hidden="true">
+            <circle class="disc" cx="230" cy="240" r="196" />
+            <g class="track">
+              <path d="M30 460V300L-60 210V-320" /><path d="M62 460V270L4 212V-320" /><path d="M120 460V130L70 80V-320" />
+              <path d="M340 460V120L392 68V-320" /><path d="M398 460V262L456 204V-320" /><path d="M430 460V310L520 220V-320" />
+            </g>
+            <g class="flow">
+              <path d="M30 460V300L-60 210V-320" /><path d="M62 460V270L4 212V-320" /><path d="M120 460V130L70 80V-320" />
+              <path d="M340 460V120L392 68V-320" /><path d="M398 460V262L456 204V-320" /><path d="M430 460V310L520 220V-320" />
+            </g>
+          </svg>
+          <img src="ujjwal.webp" width="860" height="915" alt="Ujjwal Kumar Singh, smiling, in a dark suit and light blue shirt">
+          <p class="bubble js-only" id="bubble" aria-hidden="true">That's my chat system below. Go on, break it.</p>
+        </div>
+      </div>
+
+      <div class="room" id="room">
+        <div class="room-head">
+          <h2>Take Redis down. The messages still arrive.</h2>
+          <div class="controls js-only">
+            <button class="btn primary" type="button" id="send">Send message</button>
+            <button class="btn" type="button" id="load">Add load</button>
+            <button class="btn danger" type="button" id="redis" aria-pressed="false">Take Redis down</button>
+            <button class="btn" type="button" id="pause" aria-pressed="false">Pause traffic</button>
+          </div>
+        </div>
+
+        <div class="map" id="map">
+          <svg id="wires" aria-hidden="true"></svg>
+          <div class="node n-client" data-node="client"><b>Customer app</b><span><i id="c-sent">0</i> sent</span></div>
+          <div class="node n-server" data-node="server"><b>Spring Boot</b><span id="c-route">Routing through Redis</span></div>
+          <div class="node n-redis" data-node="redis"><b>Redis Stream</b><span id="c-wait">0 waiting</span></div>
+          <div class="node n-db" data-node="db"><b>PostgreSQL</b><span><i id="c-saved">0</i> saved</span></div>
+          <div class="node n-tech" data-node="tech"><b>Technician app</b><span><i id="c-got">0</i> received</span></div>
+        </div>
+
+        <div class="strip js-only" aria-hidden="true">
+          <canvas id="strip"></canvas>
+          <p><span class="k-ok">Saved through Redis</span><span class="k-dir">Saved directly</span></p>
+        </div>
+        <div class="room-foot">
+          <p id="log" role="status">A message reaches the technician straight away. It also waits in a Redis Stream until
+            it is saved to PostgreSQL in a batch. If Redis is down, it is saved to the database directly.</p>
+          <p class="sim">Simulation, sample data</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+      <h2 class="title">Projects you can operate</h2>
+      <div class="tabs" id="tabs">
+        <a href="#my-tech" id="tab-my-tech">My Tech Assist</a>
+        <a href="#crm" id="tab-crm">Digitech CRM</a>
+        <a href="#redsky" id="tab-redsky">RedSky Mobility</a>
+        <a href="#ats" id="tab-ats">ATS</a>
+        <a href="#ops" id="tab-ops">OPS</a>
+      </div>
+
+      <article class="project" id="my-tech" data-theme="my-tech">
+        <div class="story">
+          <h3>My Tech Assist</h3>
+          <p class="meta">Tech help platform, 2026 to present</p>
+          <p class="lead">Customers, technicians and admins each have their own app. One Spring Boot backend serves all
+            three, and each person must see only what they are allowed to.</p>
           <ul>
-            <li>Correctness under concurrency</li>
-            <li>APIs that respond in milliseconds, not seconds</li>
-            <li>Idempotency, caching, and clean data flows</li>
-            <li>Migrations that don't break production</li>
-            <li>Boring, reliable, well-tested code</li>
+            <li>Architected the backend for tickets, dispatch, scheduling, quotes, invoices and reviews.</li>
+            <li>Built JWT sign-in with nine user roles, permission checks, and Google and Apple sign-in.</li>
+            <li>Built real-time chat on STOMP/WebSocket and Redis Streams, with a database fallback.</li>
+            <li>Deployed on AWS with Docker and a GitHub Actions pipeline (OIDC, ECR, SSM).</li>
           </ul>
+          <dl class="figures">
+            <div><dt>180 ms p95</dt><dd>Platform at 5,000 concurrent users, tested with JMeter</dd></div>
+            <div><dt>27 ms p95</dt><dd>Chat message acknowledged, at 10,000 messages a minute in a single-laptop test</dd></div>
+          </dl>
+          <p class="stack">Java 17, Spring Boot 3, PostgreSQL, Hibernate, Flyway, Redis, AWS, Firebase, Twilio</p>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="demo js-only" id="demo-my-tech">
+          <h4>Who can open which ticket?</h4>
+          <p>Sign in as someone, then try to open every ticket.</p>
+          <div class="seg" role="group" aria-label="Signed in as" id="roles">
+            <button type="button" data-role="customer" aria-pressed="true">Asha, customer</button>
+            <button type="button" data-role="technician" aria-pressed="false">Ravi, technician</button>
+            <button type="button" data-role="admin" aria-pressed="false">Meera, admin</button>
+          </div>
+          <ul class="tickets" id="tickets"></ul>
+          <p class="out" id="ticket-out" role="status"></p>
+          <p class="sim">Simulation, sample data</p>
+        </div>
+      </article>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="wrap">
-      <p class="kicker">// experience</p>
-      <h2 class="fade">Where I've cooked 🔥</h2>
-      <div class="exp-card fade">
-        <div class="exp-top">
-          <div class="exp-role">Java Backend Developer</div>
-          <div class="exp-when">May 2024 – Present</div>
+      <article class="project" id="crm" data-theme="crm">
+        <div class="story">
+          <h3>Digitech CRM</h3>
+          <p class="meta">Sales CRM with built-in team chat, in development</p>
+          <p class="lead">A sales team loses context when deals live in one tool and conversations in another. This CRM
+            keeps both in one place, for many organisations on one system.</p>
+          <ul>
+            <li>Leads, contacts, accounts, deals, tasks, meetings and calls, with list and board views.</li>
+            <li>Profiles, roles and sharing rules decide who sees each record.</li>
+            <li>Workflow rules, custom fields, import, export and an audit log.</li>
+            <li>Team chat that fans out through Redis, so it works across several server instances.</li>
+          </ul>
+          <p class="stack">Java 17, Spring Boot 4, PostgreSQL, Flyway, Redis Pub/Sub, STOMP/WebSocket, OpenAPI, React</p>
         </div>
-        <div class="exp-org">TrilaSoft Solutions Pvt. Ltd. · RedSky Mobility Solution (CMMI Level 3) · Noida</div>
-        <ul class="points">
-          <li>Contributed to the <strong>full Spring 3 → 5 and MySQL 5 → 8 migration</strong> — handled Hibernate
-            dialect changes, refactored dependency injection, and rewrote <strong>~3000 HQL/native queries</strong>
-            with parameter binding to eliminate SQL injection vulnerabilities.</li>
-          <li><strong>Solely rewrote the Microsoft Outlook Plugin</strong> — migrated from AWS Lambda to JAX-RS to
-            handle large email payloads beyond Lambda's limits; rebuilt the REST endpoints, JWT authentication,
-            payload parsing, validation, and persistence end to end.</li>
-          <li>Built a <strong>bidirectional data sync</strong> between Parsifal ERP and RedSky using Spring Boot
-            Scheduling — hourly automated ingestion with milestone updates pushed back via REST.</li>
-          <li>Collaborated on a <strong>video meeting &amp; call platform</strong> with Amazon Chime SDK, enabling
-            remote survey completion for clients who can't be on site.</li>
+        <div class="demo js-only" id="demo-crm">
+          <h4>Move a deal, then tell a colleague</h4>
+          <p>Kabir is connected to a different server. Redis carries the message across.</p>
+          <div class="board" id="board"></div>
+          <div class="hop" id="hop" aria-hidden="true"><span>Server A</span><i></i><span>Redis</span><i></i><span>Server B</span></div>
+          <div class="inbox">
+            <h5>Kabir's team chat, on server B</h5>
+            <ul id="inbox" aria-live="polite"><li class="empty">Nothing yet. Share a deal to send its card here.</li></ul>
+          </div>
+          <p class="sim">Simulation, sample data</p>
+        </div>
+      </article>
+
+      <article class="project" id="redsky" data-theme="redsky">
+        <div class="story">
+          <h3>RedSky Mobility</h3>
+          <p class="meta">Enterprise relocation platform, TrilaSoft</p>
+          <p class="lead">A large production system had to move from Spring 3 to 5 and from MySQL 5 to 8, without carrying
+            its old SQL injection risks along.</p>
+          <ul>
+            <li>Led the Hibernate/ORM workstream: dialects, dependency injection and query rewrites.</li>
+            <li>Rebuilt the Microsoft Outlook plugin as sole engineer. Long email trails had outgrown AWS Lambda's
+              payload limit, so I moved its backend to JAX-RS.</li>
+            <li>Built an hourly two-way sync between Parsifal ERP and RedSky.</li>
+            <li>Worked on video survey calls using the Amazon Chime SDK.</li>
+          </ul>
+          <dl class="figures">
+            <div><dt>~3,000 queries</dt><dd>HQL and native SQL rewritten with parameterized bindings</dd></div>
+          </dl>
+          <p class="stack">Java, Spring 5, Hibernate, MySQL 8, JAX-RS, JWT, AWS Lambda</p>
+        </div>
+        <div class="demo js-only" id="demo-redsky">
+          <h4>Why I rewrote ~3,000 queries</h4>
+          <p>Search for a shipment, then try the attack in both versions.</p>
+          <div class="seg" role="group" aria-label="Query style" id="sqlmode">
+            <button type="button" data-mode="old" aria-pressed="true">Before: joined text</button>
+            <button type="button" data-mode="new" aria-pressed="false">After: parameter</button>
+          </div>
+          <label for="ref">Shipment reference</label>
+          <input id="ref" value="SHP-102" autocomplete="off" spellcheck="false" maxlength="60">
+          <div class="mini">
+            <button type="button" class="link" data-fill="SHP-102">Use a normal reference</button>
+            <button type="button" class="link" data-fill="' OR '1'='1">Use an attack</button>
+          </div>
+          <pre id="sql" tabindex="0" aria-label="Query that runs"></pre>
+          <ul class="rows" id="rows"></ul>
+          <p class="out" id="sql-out" role="status"></p>
+          <p class="sim">Simulation, sample data. Nothing is sent to a server.</p>
+        </div>
+      </article>
+
+      <article class="project" id="ats" data-theme="ats">
+        <div class="story">
+          <h3>ATS, Arts Transport System</h3>
+          <p class="meta">Fine-art logistics, TrilaSoft</p>
+          <p class="lead">Art shipments move within a country and across borders, and staff look up the same records again
+            and again. Those lookups had to get faster.</p>
+          <ul>
+            <li>Built REST APIs for domestic and international art shipments.</li>
+            <li>Tuned slow SQL and added Redis caching for repeated reads.</li>
+            <li>Added document summaries using the OpenAI API.</li>
+          </ul>
+          <dl class="figures">
+            <div><dt>40% lower latency</dt><dd>From SQL optimization and Redis caching</dd></div>
+            <div><dt>50+ REST APIs</dt><dd>Built for the platform</dd></div>
+          </dl>
+          <p class="stack">Java, Spring Boot, MySQL 8, Redis, OpenAI API, JWT</p>
+        </div>
+        <div class="demo js-only" id="demo-ats">
+          <h4>Where does the answer come from?</h4>
+          <p>Ask for the same painting a few times, with the cache on and off.</p>
+          <div class="gallery" id="gallery" aria-hidden="true">
+            <div class="frame" data-frame="Blue Vase"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">
+              <rect width="160" height="120" fill="#e8b04a"/><rect y="84" width="160" height="36" fill="#a8432c"/>
+              <path d="M66 52C44 64 46 100 66 104H94C114 100 116 64 94 52V42H66Z" fill="#1f4fa3"/><path d="M52 76Q80 88 108 76" stroke="#f3e9d2" stroke-width="5" fill="none"/><path d="M62 42H98" stroke="#143676" stroke-width="6"/>
+              <path d="M74 42Q70 26 56 22M80 42V14M86 42Q92 28 106 24" stroke="#2f6b3c" stroke-width="3" fill="none"/>
+              <g fill="#f6efe0"><circle cx="54" cy="20" r="9"/><circle cx="80" cy="13" r="10"/><circle cx="107" cy="22" r="9"/></g><g fill="#d8601c"><circle cx="54" cy="20" r="3.5"/><circle cx="80" cy="13" r="4"/><circle cx="107" cy="22" r="3.5"/></g></svg></div>
+            <div class="frame" data-frame="Harbour at Dusk"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice">
+              <rect width="160" height="120" fill="#e2683c"/><rect y="24" width="160" height="24" fill="#ee8a4a"/><rect y="46" width="160" height="22" fill="#f5b566"/><circle cx="104" cy="60" r="17" fill="#fbe3a0"/>
+              <rect y="68" width="160" height="52" fill="#1e4d6b"/><g stroke="#fbe3a0" stroke-width="3" stroke-linecap="round"><path d="M86 76H122M92 86H116M97 96H111"/></g>
+              <path d="M0 68V52H18V44H30V56H44V68Z" fill="#26313f"/><path d="M30 88H78L70 99H38Z" fill="#10202c"/><path d="M53 86V44L74 80H53Z" fill="#f6efe0"/><path d="M50 86V52L36 80H50Z" fill="#d9cdb4"/></svg></div>
+          </div>
+          <label class="switch"><input type="checkbox" id="cache" checked> Redis cache on</label>
+          <div class="seg" role="group" aria-label="Request a shipment" id="art">
+            <button type="button" data-art="Blue Vase">Get Blue Vase</button>
+            <button type="button" data-art="Harbour at Dusk">Get Harbour at Dusk</button>
+          </div>
+          <ol class="path" id="path"><li>App</li><li>Redis</li><li>MySQL</li></ol>
+          <p class="out" id="ats-out" role="status">No requests yet.</p>
+          <div class="bars">
+            <div><span>Requests</span><i id="bar-req"></i><b id="n-req">0</b></div>
+            <div><span>Database reads</span><i id="bar-db"></i><b id="n-db">0</b></div>
+          </div>
+          <button type="button" class="link" id="ats-reset">Start over</button>
+          <p class="sim">Simulation, sample data</p>
+        </div>
+      </article>
+
+      <article class="project" id="ops" data-theme="ops">
+        <div class="story">
+          <h3>OPS Management System</h3>
+          <p class="meta">Shipment operations, TrilaSoft</p>
+          <p class="lead">Every move needs a truck, a crew and a time, and none of them can be in two places at once.
+            Dispatchers also need to know which stage each job has reached.</p>
+          <ul>
+            <li>Built the backend that covers packing, loading and delivery.</li>
+            <li>Implemented truck and crew scheduling.</li>
+            <li>Added vehicle tracking with the OpenRoute API, and stage dashboards.</li>
+          </ul>
+          <dl class="figures">
+            <div><dt>50+ endpoints</dt><dd>Covering the shipment from packing to delivery</dd></div>
+          </dl>
+          <p class="stack">Java, Spring Boot, MySQL 8, OpenRoute API, Thymeleaf, AWS</p>
+        </div>
+        <div class="demo js-only" id="demo-ops">
+          <h4>Schedule the day</h4>
+          <p>Give each job a truck and a crew. Try putting one truck on two jobs that overlap.</p>
+          <svg class="road" id="road" viewBox="0 0 560 150" aria-hidden="true">
+            <rect width="560" height="112" fill="#9ad3e8"/><circle cx="470" cy="34" r="17" fill="#ffd45e"/>
+            <path d="M0 112V84Q90 48 190 82T390 74T560 86V112Z" fill="#5fa86c"/>
+            <g fill="#f5efe2"><rect x="18" y="58" width="58" height="54"/><rect x="478" y="50" width="66" height="62"/></g>
+            <path d="M10 60L47 32L84 60Z" fill="#c4452d"/><path d="M470 52L511 24L552 52Z" fill="#2f57b8"/>
+            <g fill="#10231f"><rect x="40" y="86" width="16" height="26"/><rect x="503" y="84" width="17" height="28"/></g>
+            <g fill="#7db8cc"><rect x="26" y="68" width="12" height="11"/><rect x="58" y="68" width="12" height="11"/><rect x="486" y="62" width="13" height="12"/><rect x="524" y="62" width="13" height="12"/></g>
+            <g fill="#2f7a4a"><circle cx="150" cy="80" r="17"/><circle cx="172" cy="88" r="12"/><circle cx="388" cy="82" r="16"/></g>
+            <g fill="#6b4527"><rect x="148" y="92" width="4" height="20"/><rect x="386" y="92" width="4" height="20"/></g>
+            <rect y="112" width="560" height="38" fill="#343b41"/><path d="M0 131H560" stroke="#f2a93b" stroke-width="3" stroke-dasharray="22 18"/>
+            <g class="truck" id="truck2"><rect x="0" y="-28" width="46" height="28" fill="#7fd6a8"/><path d="M48 -20H61L70 -9V0H48Z" fill="#10231f"/><path d="M52 -17H60L65 -10H52Z" fill="#9ad3e8"/><circle cx="14" cy="1" r="7"/><circle cx="58" cy="1" r="7"/><text x="23" y="-9">2</text></g>
+            <g class="truck" id="truck1"><rect x="0" y="-28" width="46" height="28" fill="#f2a93b"/><path d="M48 -20H61L70 -9V0H48Z" fill="#c4452d"/><path d="M52 -17H60L65 -10H52Z" fill="#9ad3e8"/><circle cx="14" cy="1" r="7"/><circle cx="58" cy="1" r="7"/><text x="23" y="-9">1</text></g>
+          </svg>
+          <div class="jobs" id="jobs"></div>
+          <p class="out" id="ops-out" role="status">Three jobs, two trucks, two crews.</p>
+          <div class="day" id="day" aria-hidden="true"></div>
+          <p class="sim">Simulation, sample data</p>
+        </div>
+      </article>
+
+      <aside class="flash" id="flash">
+        <h3>Also in progress: Flash Sale Engine</h3>
+        <p>A personal project about selling limited stock without overselling. An atomic Redis counter guards the stock and
+          Kafka processes the orders. The goal is 10,000 concurrent requests for 100 units with zero oversold.</p>
+      </aside>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap two">
+      <h2 class="title">Experience</h2>
+      <div>
+        <h3>Java Backend Developer</h3>
+        <p class="meta">TrilaSoft Solutions Pvt. Ltd., RedSky Mobility. Noida. May 2024 to present.</p>
+        <ul class="plain">
+          <li><a href="#redsky">RedSky Mobility</a>: led the ORM workstream of the Spring 3 to 5 and MySQL 5 to 8
+            migration, and rebuilt the Outlook plugin as sole engineer.</li>
+          <li><a href="#ats">Arts Transport System</a>: built 50+ REST APIs and cut API latency by 40%.</li>
+          <li><a href="#ops">OPS Management System</a>: built the backend for packing, loading and delivery, with 50+
+            endpoints.</li>
         </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="wrap">
-      <p class="kicker">// projects</p>
-      <h2 class="fade">Things I've built</h2>
-      <div class="proj-grid">
-        <div class="proj-card fade">
-          <div class="proj-emoji">⚡</div>
-          <div class="proj-title">Flash Sale Engine</div>
-          <div class="proj-badge">personal · in progress</div>
-          <p class="proj-desc">A high-concurrency flash-sale backend built in deliberate phases — plain Spring Boot,
-            then Redis, then Kafka — each phase solving overselling a better way.</p>
-          <ul class="proj-points">
-            <li>Atomic Redis DECR inventory gate with per-user purchase limits — no DB row locks under load</li>
-            <li>Async order pipeline via Kafka with dead-letter topic and Redis reconciliation</li>
-            <li>10,000-concurrent-request load test against 100 units, targeting zero overselling</li>
-            <li>Idempotency keys, Flyway migrations, one-command Docker Compose setup</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Spring Boot</span><span class="tag">Redis</span><span class="tag">Kafka</span><span
-              class="tag">MySQL</span><span class="tag">Docker</span>
-          </div>
-        </div>
-        <div class="proj-card fade">
-          <div class="proj-emoji">🚚</div>
-          <div class="proj-title">OPS Management System</div>
-          <div class="proj-badge">work · Nov 2025 – present</div>
-          <p class="proj-desc">End-to-end shipment operations platform handling packing, loading and delivery
-            workflows triggered from RedSky.</p>
-          <ul class="proj-points">
-            <li>50+ RESTful APIs powering the full move lifecycle</li>
-            <li>In-app truck &amp; crew scheduling with OpenRoute API live tracking</li>
-            <li>Shipment stage dashboard — live visibility into every move</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Spring Boot</span><span class="tag">Thymeleaf</span><span class="tag">OpenRoute</span><span
-              class="tag">MySQL 8</span><span class="tag">AWS</span>
-          </div>
-        </div>
-        <div class="proj-card fade">
-          <div class="proj-emoji">🖼️</div>
-          <div class="proj-title">ATS — Arts Transport System</div>
-          <div class="proj-badge">work · Jan – Nov 2025</div>
-          <p class="proj-desc">Logistics platform for domestic and international fine-art shipments — high-value
-            cargo, zero room for error.</p>
-          <ul class="proj-points">
-            <li>50+ REST APIs with a <strong>40% latency reduction</strong> via SQL tuning and Redis caching</li>
-            <li>JWT auth sustaining sub-1.2s responses under concurrent load</li>
-            <li>OpenAI API integration for intelligent document summarization</li>
-          </ul>
-          <div class="tags">
-            <span class="tag">Spring Boot</span><span class="tag">MySQL 8</span><span class="tag">Redis</span><span
-              class="tag">OpenAI</span><span class="tag">JWT</span>
-          </div>
-        </div>
+    <section id="skills">
+      <div class="wrap skills-wrap">
+      <div>
+        <h2 class="title">Skills</h2>
+        <p class="js-only hint">Choose a skill and follow the wire to the projects that used it.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="wrap">
-      <p class="kicker">// skills</p>
-      <h2 class="fade">The spice rack 🌶️</h2>
-      <div class="skills-grid">
-        <div class="skill-box fade">
-          <h3>Languages</h3>
-          <p>Java · SQL</p>
-        </div>
-        <div class="skill-box fade">
-          <h3>Frameworks</h3>
-          <p>Spring Boot · Spring Data JPA · Spring Security · Hibernate · JAX-RS · Apache Kafka</p>
-        </div>
-        <div class="skill-box fade">
-          <h3>Databases</h3>
-          <p>MySQL 8 · Redis</p>
-        </div>
-        <div class="skill-box fade">
-          <h3>Cloud &amp; DevOps</h3>
-          <p>AWS EC2 · AWS S3 · Docker · Docker Compose · JAR Deployment</p>
-        </div>
-        <div class="skill-box fade">
-          <h3>Tools</h3>
-          <p>Git · Postman · Flyway · JMeter / Gatling · VS Code</p>
-        </div>
-        <div class="skill-box fade">
-          <h3>Concepts</h3>
-          <p>REST APIs · JWT · Concurrency · Distributed Systems · Idempotency · Caching · System Integration</p>
-        </div>
+      <div class="skills-in" id="skills-in">
+        <svg class="js-only" id="skill-wires" aria-hidden="true"></svg>
+        <dl class="skills" id="skill-list">
+          <div><dt>Core</dt><dd><span data-in="my-tech crm redsky ats ops flash">Java 8/17</span> <span data-in="my-tech crm redsky ats ops flash">SQL</span> <span data-in="my-tech crm redsky ats ops flash">Spring Boot</span> <span data-in="my-tech crm">Spring Data JPA</span> <span data-in="my-tech crm">Spring Security</span> <span data-in="my-tech crm redsky">Hibernate</span> <span data-in="redsky">JAX-RS</span></dd></div>
+          <div><dt>Architecture</dt><dd><span data-in="my-tech crm redsky ats ops">REST APIs</span> <span data-in="my-tech crm ats flash">Caching</span> <span data-in="my-tech flash">Idempotency</span> <span data-in="my-tech flash">Concurrency</span> <span data-in="my-tech crm">WebSocket</span></dd></div>
+          <div><dt>Data and messaging</dt><dd><span data-in="redsky ats ops flash">MySQL 8</span> <span data-in="my-tech crm">PostgreSQL</span> <span data-in="my-tech crm ats flash">Redis</span> <span data-in="my-tech">Redis Streams</span> <span data-in="flash">Apache Kafka</span> <span data-in="my-tech crm flash">Flyway</span></dd></div>
+          <div><dt>Cloud and delivery</dt><dd><span data-in="my-tech redsky ops">AWS</span> <span data-in="my-tech flash">Docker</span> <span data-in="my-tech">GitHub Actions CI/CD</span></dd></div>
+          <div><dt>Testing and docs</dt><dd><span data-in="my-tech">JMeter</span> <span data-in="my-tech crm">Swagger / OpenAPI</span></dd></div>
+        </dl>
+        <ul class="used js-only" id="used" aria-live="polite">
+          <li data-p="my-tech"><a href="#my-tech">My Tech Assist</a></li>
+          <li data-p="crm"><a href="#crm">Digitech CRM</a></li>
+          <li data-p="redsky"><a href="#redsky">RedSky Mobility</a></li>
+          <li data-p="ats"><a href="#ats">ATS</a></li>
+          <li data-p="ops"><a href="#ops">OPS</a></li>
+          <li data-p="flash"><a href="#flash">Flash Sale Engine</a></li>
+        </ul>
+        <p class="also">Also: Spring MVC, multithreading, distributed systems, design patterns, SOLID, Linux, Git, Postman,
+          Agile/Scrum and JIRA.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ACHIEVEMENTS -->
-  <section id="achievements">
-    <div class="wrap">
-      <p class="kicker">// achievements</p>
-      <h2 class="fade">Bragging rights</h2>
-      <div class="ach-row">
-        <div class="ach fade">
-          <div class="ach-emoji">🥈</div>
-          <div><strong>2nd place — XPLORE 3.0</strong><span>Coding competition, NSU Jamshedpur</span></div>
-        </div>
-        <div class="ach fade">
-          <div class="ach-emoji">🧩</div>
-          <div><strong>300+ LeetCode problems</strong><span><a href="https://leetcode.com/u/uks24583016/"
-                target="_blank" rel="noopener">Profile →</a></span></div>
-        </div>
-        <div class="ach fade">
-          <div class="ach-emoji">⭐</div>
-          <div><strong>Level 7 Expert — Code Studio</strong><span>20,000+ EXP</span></div>
-        </div>
-        <div class="ach fade">
-          <div class="ach-emoji">🎓</div>
-          <div><strong>B.Tech CS, 8.7 CGPA</strong><span>RVS College of Engineering, 2020–2024</span></div>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap">
-      <p class="kicker">// contact</p>
-      <h2 class="fade">Let's cook something together</h2>
-      <p class="hero-sub fade">Open to backend roles and interesting distributed-systems problems.
-        Based in Noida, India — happy to work on-site or remote.</p>
-      <div class="contact-row fade">
-        <a href="mailto:uks24583016@gmail.com" class="btn btn-primary">✉️ Email me</a>
-        <a href="https://linkedin.com/in/ujjwal-kumar-singh-29a5a623a" target="_blank" rel="noopener"
-          class="btn btn-ghost">LinkedIn</a>
-        <a href="https://github.com/the-Curry-Coder" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
-        <a href="tel:+919341610617" class="btn btn-ghost">📞 +91 93416 10617</a>
+    <section id="education" class="wrap two">
+      <h2 class="title">Education and achievements</h2>
+      <div>
+        <h3>B.Tech in Computer Science, CGPA 8.7/10</h3>
+        <p class="meta">RVS College of Engineering and Technology, Jamshedpur. July 2020 to August 2024.</p>
+        <ul class="plain">
+          <li>Second place in the XPLORE 3.0 coding competition, NSU Jamshedpur.</li>
+          <li>300+ problems solved on <a href="https://leetcode.com/u/uks24583016/" target="_blank" rel="noopener">LeetCode</a>.</li>
+          <li>Level 7 Expert on Code Studio, with 20,000+ EXP.</li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <span>the_curry_coder()</span> · Ujjwal Kumar Singh · served hot from Noida 🍛
-  </footer>
+    <section id="contact" class="contact">
+      <div class="wrap">
+      <h2>Need a backend that keeps working when something breaks?</h2>
+      <p class="mail"><a href="mailto:uks24583016@gmail.com">uks24583016@gmail.com</a>
+        <button type="button" class="btn js-only" id="copy">Copy email</button></p>
+      <p class="links">
+        <a href="https://linkedin.com/in/ujjwal-kumar-singh-29a5a623a" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/the-Curry-Coder" target="_blank" rel="noopener">GitHub</a>
+        <a href="tel:+919341610617">+91 93416 10617</a>
+      </p>
+      <p class="meta">Based in Noida, India. Open to backend roles, on-site or remote.</p>
+      </div>
+    </section>
+  </main>
 
-  <script>
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // fade-in on scroll
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.fade').forEach(el => io.observe(el));
-
-    // scroll progress bar
-    const bar = document.getElementById('progress');
-    addEventListener('scroll', () => {
-      const h = document.documentElement;
-      bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-    }, { passive: true });
-
-    // count-up stats
-    const countIO = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        countIO.unobserve(e.target);
-        const to = +e.target.dataset.to, dur = 1400, t0 = performance.now();
-        if (reduced) { e.target.textContent = to; return; }
-        (function tick(now) {
-          const p = Math.min((now - t0) / dur, 1);
-          e.target.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(tick);
-        })(t0);
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.count').forEach(el => countIO.observe(el));
-
-    // rotating headline word
-    const words = ['scalable', 'resilient', 'fast', 'well-seasoned 🌶️', 'concurrent-safe'];
-    const rot = document.getElementById('rotator');
-    let wi = 0;
-    if (!reduced) setInterval(() => {
-      wi = (wi + 1) % words.length;
-      rot.textContent = words[wi];
-      rot.classList.remove('swap'); void rot.offsetWidth; rot.classList.add('swap');
-    }, 2600);
-
-    // duplicate ticker content for seamless loop
-    const track = document.getElementById('tickerTrack');
-    track.innerHTML += track.innerHTML;
-
-    // 3D tilt on project cards
-    if (!reduced && matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.proj-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `translateY(-4px) perspective(800px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`;
-        });
-        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-      });
-
-      // magnetic buttons
-      document.querySelectorAll('.btn').forEach(btn => {
-        btn.addEventListener('mousemove', e => {
-          const r = btn.getBoundingClientRect();
-          btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-        });
-        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-      });
-    }
-
-    // spice particles in hero
-    const canvas = document.getElementById('spice-canvas');
-    if (!reduced) {
-      const ctx = canvas.getContext('2d');
-      const hero = document.getElementById('hero');
-      const colors = ['#d97b29', '#c2402a', '#e5a94e', '#4a7c47', '#b45309'];
-      let W, H, parts = [], mouse = { x: -999, y: -999 };
-
-      function resize() {
-        W = canvas.width = hero.offsetWidth;
-        H = canvas.height = hero.offsetHeight;
-        const n = W < 600 ? 30 : 60;
-        parts = Array.from({ length: n }, () => ({
-          x: Math.random() * W, y: Math.random() * H,
-          r: Math.random() * 3 + 1.5,
-          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-          c: colors[Math.random() * colors.length | 0],
-          o: Math.random() * 0.35 + 0.15
-        }));
-      }
-      resize();
-      addEventListener('resize', resize);
-      hero.addEventListener('mousemove', e => {
-        const r = hero.getBoundingClientRect();
-        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
-      });
-      hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999; });
-
-      (function draw() {
-        ctx.clearRect(0, 0, W, H);
-        for (const p of parts) {
-          const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-          if (d < 120) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
-          if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
-          ctx.globalAlpha = p.o;
-          ctx.fillStyle = p.c;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, 7);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(draw);
-      })();
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 
 </html>
